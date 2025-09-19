@@ -1,1 +1,24 @@
+{% extends 'layout.html' %}
+
+{% block content %}
 <h1>Tasks</h1>
+
+<a href="/create_task">Create Task</a>
+
+<ul class="bg-gray-100 w-full">
+  {% for task in tasks %}
+  <li class="border p-4 hover:bg-gray-200">{{ task.title }}
+    {% if task.done == False %}
+    <p>🔘 Tarea pendiente</p>
+    {% else %}
+    <p>☑️ Tarea completada</p>
+    {% endif %}
+
+    <button>✖ Delete</button>
+    <button>✅ Done</button>
+  </li>
+  {% endfor %}
+</ul>
+
+{{ tasks }}
+{% endblock %}
