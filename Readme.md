@@ -39,3 +39,9 @@ Shell
 ```
 python manage.py shell
 ```
+
+Admin superuser
+
+```
+python manage.py createsuperuser
+```
